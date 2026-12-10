@@ -1,108 +1,76 @@
 
 # Implementação da Linguagem L
 
-## Sobre o projeto
+Trabalho desenvolvido para a disciplina de Teoria da Computação da UFC - Campus Quixadá.
 
-Este projeto foi desenvolvido como atividade da disciplina de Teoria da Computação do curso de Ciência da Computação da Universidade Federal do Ceará (UFC), Campus Quixadá.
+**Discente:** Andressa Colares  
+**Professor:** Alexandre Arruda  
+**Semestre:** 2026.2
 
-O objetivo é implementar um interpretador da linguagem L utilizando a linguagem de programação Julia, demonstrando seu funcionamento por meio de operações de soma e multiplicação.
+## Sobre o trabalho
 
-## Funcionalidades
+Escolhi a primeira opção do trabalho, que consiste em implementar a linguagem L com suas três instruções básicas:
 
-O interpretador implementa as três instruções fundamentais da linguagem L:
+- `V ← V + 1`: incremento;
+- `V ← V - 1`: decremento;
+- `IF V ≠ 0 GOTO L`: salto condicional.
 
-| Instrução | Descrição |
-| --- | --- |
-| `V ← V + 1` | Incrementa o valor da variável V em uma unidade. |
-| `V ← V - 1` | Decrementa o valor da variável V, respeitando o limite inferior de zero. |
-| `IF V ≠ 0 GOTO L` | Realiza um salto para o rótulo L caso V seja diferente de zero. |
+Utilizei Julia por já ter familiaridade com a linguagem. Para demonstrar o funcionamento da implementação, fiz dois exemplos de execução: soma e multiplicação.
 
-A implementação possui:
+## Implementação
 
-- Quatro variáveis de entrada (X1, X2, X3 e X4),
-- Quatro variáveis locais (Z1, Z2, Z3 e Z4),
-- Uma variável de saída (Y),
-- Leitura das entradas por arquivos de texto,
-- Validação da quantidade de entradas,
-- Validação de números naturais,
-- Controle de execução por meio de rótulos,
-- Exibição dos estados das variáveis (snapshots) utilizando a opção `-v`.
+Utilizei um dicionário para representar a memória e outro para armazenar os rótulos. As instruções foram organizadas em um vetor de tuplas.
 
-## Estrutura do projeto
+A implementação conta com quatro variáveis de entrada (X1, X2, X3 e X4), quatro variáveis auxiliares (Z1, Z2, Z3 e Z4) e uma variável de saída (Y).
 
-```text
-.
-├── operacao_soma_l.jl
-├── operacao_mul_l.jl
-├── valores_soma.txt
-├── valores_mult.txt
-└── README.md
-```
+As entradas são fornecidas por arquivos de texto, que devem conter exatamente quatro números naturais, um por linha.
 
-| Arquivo | Descrição |
-| --- | --- |
-| `operacao_soma_l.jl` | Implementação do interpretador com o programa de soma. |
-| `operacao_mul_l.jl` | Implementação do interpretador com o programa de multiplicação. |
-| `valores_soma.txt` | Valores de entrada para a soma. |
-| `valores_mult.txt` | Valores de entrada para a multiplicação. |
-| `README.md` | Documentação do projeto. |
+## Arquivos
 
-## Pré-requisitos
-
-- Julia instalado no computador;
-- Terminal Linux ou PowerShell no Windows.
+- `operacao_soma_l.jl`: programa de soma.
+- `operacao_mul_l.jl`: programa de multiplicação.
+- `valores_soma.txt`: entradas da soma.
+- `valores_mult.txt`: entradas da multiplicação.
 
 ## Instalação do Julia
 
+Caso não tenha o Julia instalado, siga os passos abaixo.
+
 ### Windows
 
-Abra o PowerShell e execute:
+No PowerShell, execute:
 
 ```powershell
 winget install --name Julia --id 9NJNWW8PVKMN -e -s msstore
 ```
 
-Também é possível instalar o Julia diretamente pelo site oficial:
+Também é possível baixar pelo site oficial:
 
 https://julialang.org/downloads/
 
-Após a instalação, feche e abra novamente o terminal.
-
-Verifique se a instalação foi realizada corretamente:
-
-```powershell
-julia --version
-```
-
 ### Linux
 
-Abra o terminal e execute:
+No terminal, execute:
 
 ```bash
 curl -fsSL https://install.julialang.org | sh
 ```
 
-Siga as instruções apresentadas pelo instalador.
-
-Após a instalação, abra um novo terminal e verifique a versão instalada:
+Após a instalação, abra novamente o terminal e verifique se o Julia foi instalado corretamente:
 
 ```bash
 julia --version
 ```
 
-## Como executar o projeto
+## Como executar
 
-Baixe os arquivos do repositório por meio da opção **Code > Download ZIP**, disponível no GitHub ou clone o projeto em sua máquina.
+Clone ou baixe o repositório e abra o terminal na pasta do projeto.
 
-Extraia os arquivos e abra o terminal na pasta do projeto.
+Não é necessário instalar bibliotecas adicionais.
 
-Os comandos de execução são os mesmos no Windows e no Linux.
+### Soma
 
-### Operação de soma
-
-O programa realiza a soma das variáveis X1 e X2.
-
-O arquivo `valores_soma.txt` contém os seguintes valores:
+A soma é realizada utilizando X1 e X2. Os valores iniciais do arquivo `valores_soma.txt` são:
 
 ```text
 10
@@ -111,23 +79,17 @@ O arquivo `valores_soma.txt` contém os seguintes valores:
 0
 ```
 
-Para executar:
+Execute:
 
 ```bash
 julia operacao_soma_l.jl
 ```
 
-Resultado esperado:
+Resultado esperado: `110`.
 
-```text
-110
-```
+### Multiplicação
 
-### Operação de multiplicação
-
-O programa realiza a multiplicação das variáveis X3 e X4 por meio de somas sucessivas.
-
-O arquivo `valores_mult.txt` contém os seguintes valores:
+A multiplicação é realizada utilizando X3 e X4 por meio de somas sucessivas. Os valores iniciais do arquivo `valores_mult.txt` são:
 
 ```text
 0
@@ -136,76 +98,41 @@ O arquivo `valores_mult.txt` contém os seguintes valores:
 8
 ```
 
-Para executar:
+Execute:
 
 ```bash
 julia operacao_mul_l.jl
 ```
 
-Resultado esperado:
+Resultado esperado: `56`.
 
-```text
-56
-```
+## Visualização dos snapshots
 
-## Modo de execução detalhado
-
-A opção `-v` permite visualizar o estado das variáveis antes da execução e após cada instrução executada.
-
-Para visualizar os snapshots da soma:
+Para acompanhar o estado das variáveis durante a execução, basta adicionar `-v` ao comando:
 
 ```bash
 julia operacao_soma_l.jl -v
 ```
 
-Para visualizar os snapshots da multiplicação:
+ou
 
 ```bash
 julia operacao_mul_l.jl -v
 ```
 
-Ao final da execução, o valor da variável Y é apresentado como resultado.
+Ao final da execução, o valor de Y será exibido.
 
-## Realização de testes
+## Outros testes
 
-Para testar outros valores, basta modificar o conteúdo dos arquivos de entrada.
+Para testar outras entradas, basta alterar os valores dos arquivos de texto.
 
-Cada arquivo deve conter exatamente quatro números naturais, sendo um número por linha.
+Alguns exemplos de resultados esperados:
 
-### Testes da soma
-
-| X1 | X2 | X3 | X4 | Resultado esperado |
-| --- | --- | --- | --- | --- |
-| 10 | 100 | 0 | 0 | 110 |
-| 3 | 2 | 0 | 0 | 5 |
-| 0 | 5 | 0 | 0 | 5 |
-| 5 | 0 | 0 | 0 | 5 |
-| 0 | 0 | 0 | 0 | 0 |
-
-### Testes da multiplicação
-
-| X1 | X2 | X3 | X4 | Resultado esperado |
-| --- | --- | --- | --- | --- |
-| 0 | 0 | 7 | 8 | 56 |
-| 0 | 0 | 3 | 2 | 6 |
-| 0 | 0 | 0 | 5 | 0 |
-| 0 | 0 | 5 | 0 | 0 |
-| 0 | 0 | 0 | 0 | 0 |
-
-## Considerações sobre a implementação
-
-As instruções da linguagem L são representadas por um vetor de tuplas. A memória e os rótulos são representados por dicionários.
-
-O encerramento ocorre quando todas as instruções são executadas ou quando um salto é realizado para um rótulo inexistente.
-
-A implementação utiliza os três comandos fundamentais da linguagem L.
-
-## Informações acadêmicas
-
-- **Instituição:** Universidade Federal do Ceará — Campus Quixadá
-- **Curso:** Ciência da Computação
-- **Disciplina:** Teoria da Computação
-- **Professor:** Alexandre Arruda
-- **Semestre:** 2026.2
-- **Discente:** Andressa Colares
-
+| Operação | Entradas utilizadas | Resultado |
+| --- | --- | --- |
+| Soma | 3 e 2 | 5 |
+| Soma | 0 e 5 | 5 |
+| Soma | 0 e 0 | 0 |
+| Multiplicação | 3 e 2 | 6 |
+| Multiplicação | 0 e 5 | 0 |
+| Multiplicação | 5 e 0 | 0 |
